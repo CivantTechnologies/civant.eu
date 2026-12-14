@@ -44,7 +44,8 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   images: {
-    qualities: [75, 100],
+    // Serve the site’s local files directly, without managed image transforms.
+    unoptimized: true,
   },
   async redirects() {
     return [

@@ -1,6 +1,8 @@
 # Security changes and release hold, 24 October 2026
 
-**Status: local checks pass and release protections are active; deployment remains on hold.**
+For the December candidate see the [fresh deployment checks](2026-12-14-january-release.md).
+
+**October status: local checks pass and release protections are active; deployment remains on hold.**
 
 Scope is the Civant marketing website, `civant-investment-website-main`.
 The candidate branch is `codex/security-patches-20261024`, based on current

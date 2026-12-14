@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import type { ReactNode } from "react";
-import { Navbar } from "../components/site/Navbar";
-import { Footer } from "../components/site/Footer";
+import { SiteFrame } from "../components/site/SiteFrame";
 import {
   CIVANT_DISPLAY_NAME,
   CIVANT_LEGAL_NAME,
@@ -124,11 +123,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={montserrat.variable}>
-        <div className="site-shell">
-          <Navbar />
-          <main className="page-main">{children}</main>
-          <Footer />
-        </div>
+        <SiteFrame>{children}</SiteFrame>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

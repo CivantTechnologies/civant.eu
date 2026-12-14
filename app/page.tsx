@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { BrowserFrame } from "../components/site/BrowserFrame";
 import { CTAGroup } from "../components/site/CTAGroup";
+import { SummitPreviewLabel } from "../components/site/JanuaryHeadStartOffer";
 import { ProofSection } from "../components/site/ProofSection";
 import { SchemaScript } from "../components/site/SchemaScript";
 import { Section } from "../components/site/Section";
@@ -223,33 +224,6 @@ const homeSchema = [
 export default function HomePage() {
   return (
     <>
-      <Link
-        href="/press/seedcorn-regional-finalist-2026"
-        className="home-announcement"
-        aria-label="Civant named Seedcorn Regional Finalist 2026. Read the announcement."
-      >
-        <span className="home-announcement-inner">
-          <span className="home-announcement-badge" aria-hidden="true">
-            <Image
-              src="/images/press/seedcorn-regional-finalist-2026-stamp.png"
-              alt=""
-              width={720}
-              height={720}
-            />
-          </span>
-          <span className="home-announcement-copy">
-            <strong>Civant named Seedcorn Regional Finalist 2026</strong>
-            <span>
-              One of three B2B finalists for Connacht and Leinster.
-            </span>
-          </span>
-          <span className="home-announcement-cta">
-            Read the announcement
-            <ArrowRight aria-hidden="true" />
-          </span>
-        </span>
-      </Link>
-
       <Section
         className="hero-block hero-section hero-feature home-hero"
         containerClassName="home-hero-container"
@@ -468,17 +442,15 @@ export default function HomePage() {
 
         <div className="pricing-preview-grid">
           {pricingPreview.map((plan) => (
-            <Link
-              href="/pricing"
+            <article
               key={plan.name}
               className={`pricing-preview-card ${
                 plan.featured ? "pricing-preview-card-featured" : ""
               }`}
-              aria-label={`View ${plan.name} pricing`}
             >
               <div className="pricing-preview-top">
                 <div>
-                  <p className="micro-label">{plan.featured ? "Most popular" : "Starter"}</p>
+                  <p className="micro-label">{plan.featured ? <SummitPreviewLabel /> : "Starter"}</p>
                   <h3>{plan.name}</h3>
                   <p className="pricing-preview-description">{plan.description}</p>
                   <p className="pricing-preview-note">{plan.note}</p>
@@ -488,8 +460,10 @@ export default function HomePage() {
                   <span>{plan.cadence}</span>
                 </div>
               </div>
-              <span className="pricing-preview-cta">View pricing</span>
-            </Link>
+              <Link className="pricing-preview-link" href="/pricing" aria-label={`View ${plan.name} pricing`}>
+                <span className="pricing-preview-cta">View pricing</span>
+              </Link>
+            </article>
           ))}
         </div>
       </Section>

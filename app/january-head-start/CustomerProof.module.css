@@ -1,0 +1,142 @@
+.proof {
+  padding: 26px 0;
+  color: var(--text);
+  background: var(--bg-2);
+  border-block: 1px solid var(--card-border);
+}
+
+.container {
+  width: min(1200px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.proof .eyebrow {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .12em;
+  line-height: 1.6;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .018);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  margin-bottom: 14px;
+}
+
+.brand img {
+  display: block;
+  width: 110px;
+  max-width: 100%;
+  height: auto;
+  max-height: 32px;
+  object-fit: contain;
+}
+
+.brand img.asemLogo {
+  width: 126px;
+  filter: brightness(0) invert(1);
+}
+
+.quote {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0;
+}
+
+.quote > p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 450;
+  letter-spacing: -.015em;
+  line-height: 1.5;
+}
+
+.attribution {
+  margin-top: auto;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.attribution span {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+@media (max-width: 760px) {
+  .proof {
+    padding: 20px 0;
+  }
+
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    grid-template-areas:
+      "brand attribution"
+      "quote quote";
+    align-items: center;
+    gap: 10px 12px;
+    padding: 14px 16px;
+  }
+
+  .brand {
+    grid-area: brand;
+    min-height: 28px;
+    margin-bottom: 0;
+  }
+
+  .brand img {
+    width: 88px;
+    max-height: 28px;
+  }
+
+  .brand img.asemLogo {
+    width: 100px;
+  }
+
+  .quote {
+    grid-area: quote;
+  }
+
+  .quote > p {
+    margin: 0;
+  }
+
+  .attribution {
+    grid-area: attribution;
+    margin-top: 0;
+  }
+}

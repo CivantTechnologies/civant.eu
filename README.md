@@ -4,7 +4,7 @@ This repository contains the Civant marketing website built on Next.js App Route
 
 ## Runtime and security
 
-Use Node **24.22.1 or a newer patched 24.x release** and npm 11 or newer. The
+Use Node **24.24.0 or a newer patched 24.x release** and npm 11 or newer. The
 checked-in `.nvmrc` selects the reviewed runtime; CI uses that same file.
 
 ```bash
@@ -22,17 +22,13 @@ npm run build
 including development dependencies. No advisory exceptions are configured.
 `npm ci` also enforces the supported Node range through `.npmrc`.
 
-**Deployment is on hold.** Follow the [24 October security release record](docs/security/2026-10-24-release-hold.md)
-for the remaining provider-runtime and hosted-candidate checks. Local test,
-lint, type, build and vulnerability checks pass. Vercel automatic production
-promotion is disabled, and GitHub `main` requires the `quality` check with no
-bypass. Local `vercel.json` also disables automatic Git deployments and runs
-security, test and type checks before the marketing build. The current
-production deployment is unchanged. Publication of the security branch and a
-draft pull request is authorized only for CI verification with Git deployments
-disabled. Do not merge, deploy or promote while the hold remains.
-Production `NEXT_PUBLIC_SITE_URL` is verified
-as `https://civant.eu` for future production builds.
+For the combined security and January release, follow the
+[14 December release checks](docs/security/2026-12-14-january-release.md).
+The [October security record](docs/security/2026-10-24-release-hold.md)
+documents the earlier hold. GitHub requires the up-to-date quality check and
+automatic Git deployments and automatic production promotion stay disabled.
+Production builds verify the canonical origin, mail and signing configuration,
+and run the actual Redis limiter script on isolated, short-lived keys.
 
 The approved Upstash Ireland service is connected only to production, with a
 verified $20 monthly hard cap. The provider rejected $5 as below its minimum;
@@ -43,7 +39,7 @@ authorized test emails were accepted by the provider and received in the inbox,
 with SPF, aligned Civant DKIM and DMARC passing for each. Vercel Security accepted
 the runtime inquiry; its response and patch completion confirmation remain pending.
 The Vercel `quality` Deployment Check is configured, with automatic promotion
-still disabled. Its behavior during promotion remains untested under the hold.
+still disabled. Verify the actual check for each candidate before promotion.
 
 For the shared limiter, the Vercel Upstash integration supplies server-only
 `KV_REST_API_URL` and `KV_REST_API_TOKEN` and keeps them synchronized. The app

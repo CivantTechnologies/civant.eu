@@ -248,6 +248,7 @@ a {
 }
 
 .site-shell {
+  --nav-row-height: 64px;
   min-height: 100vh;
   min-height: 100dvh;
   background: inherit;
@@ -414,7 +415,7 @@ a {
 }
 
 .site-nav-row {
-  min-height: 64px;
+  min-height: var(--nav-row-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -461,6 +462,10 @@ a {
   color: #ffffff;
   border-color: rgba(0, 196, 196, 0.4);
   background: rgba(0, 196, 196, 0.12);
+}
+
+.site-header:has(.site-mobile-menu-wrap) {
+  backdrop-filter: none;
 }
 
 .site-mobile-menu-wrap {
@@ -2837,13 +2842,8 @@ a {
 }
 
 .site-header .btn-primary {
-  background: rgba(0, 196, 196, 0.82);
   flex: 0 0 auto;
   white-space: nowrap;
-}
-
-.site-header .btn-primary:hover {
-  background: rgba(0, 196, 196, 0.72);
 }
 
 .btn-primary {
@@ -10727,7 +10727,7 @@ a {
 }
 
 .pricing-preview-card:hover,
-.pricing-preview-card:focus-visible {
+.pricing-preview-card:focus-within {
   border-color: rgba(140, 238, 237, 0.36);
   box-shadow:
     0 16px 44px rgba(0, 0, 0, 0.16),
@@ -10735,17 +10735,24 @@ a {
   transform: translateY(-2px);
 }
 
-.pricing-preview-card:focus-visible {
-  outline: 2px solid rgba(140, 238, 237, 0.42);
+.pricing-preview-card:has(.pricing-preview-link:focus-visible) {
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
-.pricing-preview-card > * {
-  position: relative;
-  z-index: 1;
+/* Keep the whole card clickable while allowing a separate link inside the offer label. */
+.pricing-preview-link {
+  width: fit-content;
+}
+
+.pricing-preview-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .pricing-preview-top {
+  position: relative;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -10797,6 +10804,7 @@ a {
 }
 
 .pricing-preview-cta {
+  position: relative;
   display: inline-flex;
   width: fit-content;
   align-items: center;
@@ -10811,8 +10819,8 @@ a {
     transform 180ms ease;
 }
 
-.pricing-preview-card:hover .pricing-preview-cta,
-.pricing-preview-card:focus-visible .pricing-preview-cta {
+.pricing-preview-link:hover .pricing-preview-cta,
+.pricing-preview-link:focus-visible .pricing-preview-cta {
   border-color: rgba(140, 238, 237, 0.72);
   color: #8ceeed;
   transform: translateX(2px);
@@ -11408,7 +11416,6 @@ a {
 
 @media (max-width: 1024px) {
   .site-nav-row {
-    min-height: 64px;
     gap: 0.6rem;
   }
 
@@ -11703,7 +11710,6 @@ a {
 
 @media (max-width: 1180px) {
   .site-nav-row {
-    min-height: 64px;
     gap: 0.75rem;
   }
 
@@ -12145,10 +12151,6 @@ a {
   .platform-hero-definition {
     font-size: 0.94rem;
     line-height: 1.52;
-  }
-
-  .site-nav-row {
-    min-height: 64px;
   }
 
   .site-brand-logo {
@@ -12976,14 +12978,16 @@ a {
 }
 
 @media (min-width: 1025px) {
-  .site-nav-row {
-    min-height: 80px;
+  .site-shell {
+    --nav-row-height: 80px;
   }
 
   .site-brand-logo {
     height: 64px;
   }
+}
 
+@media (min-width: 1121px) {
   .site-mobile-menu-wrap {
     display: none;
   }

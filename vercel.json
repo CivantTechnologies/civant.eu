@@ -1,6 +1,6 @@
 {
   "framework": "nextjs",
-  "buildCommand": "npm run security:check && npm test && npm run typecheck && npm run marketing:build",
+  "buildCommand": "npm run security:check && npm test && npm run typecheck && node scripts/check-production-services.mjs && npm run marketing:build",
   "devCommand": "npm run marketing:dev",
   "git": {
     "deploymentEnabled": false

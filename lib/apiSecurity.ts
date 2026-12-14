@@ -32,7 +32,15 @@ export function getSiteOrigin() {
   }
 }
 
+let loggedRuntime = false;
+
 export function assertFormOrigin(request: Request) {
+  // One private deployment diagnostic per cold start. Never log client data.
+  if (!loggedRuntime && process.env.VERCEL_ENV === "production") {
+    loggedRuntime = true;
+    const validIngress = trustedClientAddress(request) !== "unknown-client";
+    console.info(`[forms] Node ${process.versions.node} trustedIngress=${validIngress}`);
+  }
   const allowedOrigins = new Set([getSiteOrigin(), "https://civant.eu", "https://www.civant.eu"]);
   if (isLocalDevelopment()) allowedOrigins.add(new URL(request.url).origin);
   const origin = request.headers.get("origin");

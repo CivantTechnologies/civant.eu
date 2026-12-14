@@ -23,6 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: route.href === "/" ? 1 : 0.8,
     };
   });
+  topLevelEntries.push({
+    url: `${SITE_URL}/january-head-start`,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  });
   const resourceEntries: MetadataRoute.Sitemap = RESOURCE_ARTICLE_ROUTES.map((route) => ({
     url: `${SITE_URL}${route.href}`,
     changeFrequency: route.changeFrequency,
