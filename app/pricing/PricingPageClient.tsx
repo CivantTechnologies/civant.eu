@@ -13,6 +13,7 @@ import Link from "next/link";
 import { Check, Minus, Plus, X } from "lucide-react";
 import { Section } from "../../components/site/Section";
 import { CTAGroup } from "../../components/site/CTAGroup";
+import { JanuarySummitOffer } from "../../components/site/JanuaryHeadStartOffer";
 import { ProofSection } from "../../components/site/ProofSection";
 import { PRICING_FAQS } from "../../lib/pricing";
 
@@ -629,7 +630,7 @@ function RoiCalculator() {
   ];
 
   return (
-    <div className="pricing-roi-shell">
+    <div className="pricing-roi-shell" id="roi-calculator" style={{ scrollMarginTop: "100px" }}>
       <div className="pricing-roi-header">
         <p className="eyebrow">Model your current team</p>
         <h3>Estimate the value of better timing</h3>
@@ -819,6 +820,8 @@ function PlanCard({
               : "Monthly billing"}
         </p>
       </div>
+
+      {signupIntent?.priceKey === "summit_monthly" && <JanuarySummitOffer />}
 
       <hr style={{ border: "none", borderTop: "1px solid rgba(255,255,255,0.09)", margin: "0 0 1.2rem" }} />
 
