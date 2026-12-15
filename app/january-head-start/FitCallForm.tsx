@@ -9,7 +9,7 @@ import styles from "./FitCallForm.module.css";
 
 const markets = [
   "Ireland",
-  "UK",
+  "United Kingdom",
   "Spain",
   "France",
   "Italy",
@@ -35,7 +35,7 @@ export function FitCallForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const submitting = useRef(false);
-  const windowStatus = useJanuaryWindow();
+  const windowStatus = useJanuaryWindow("requests");
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState("");
   const [values, setValues] = useState(emptyValues);
@@ -137,7 +137,7 @@ export function FitCallForm() {
   if (windowStatus === "closed" || windowStatus === "upcoming") {
     return (
       <div className={styles.success} role="status">
-        <h3>{windowStatus === "closed" ? "Requests have closed." : "Requests open on 13 December 2026."}</h3>
+        <h3>{windowStatus === "closed" ? "Requests have closed." : "Requests open on 15 December 2026."}</h3>
         <p>For other ways to get started with Civant, <Link href="/pricing">explore Summit</Link>.</p>
       </div>
     );
@@ -213,31 +213,23 @@ export function FitCallForm() {
       </div>
 
       <details className={styles.optionalDetails}>
-        <summary>Add your market and offering <span>(optional)</span></summary>
+        <summary>Tell us more about your business <span>(optional)</span></summary>
         <div className={styles.optionalFields}>
           <div className={styles.field}>
-            <label htmlFor={`${id}-market`}>Priority market</label>
+            <label htmlFor={`${id}-market`}>Which market are you interested in?</label>
             <select id={`${id}-market`} name="market" disabled={sending} value={values.market} onChange={(event) => updateField("market", event.target.value)}>
               <option value="">Discuss on the call</option>
               {markets.map((market) => <option value={market} key={market}>{market}</option>)}
             </select>
           </div>
           <div className={styles.field}>
-            <label htmlFor={`${id}-offering`}>What do you sell?</label>
+            <label htmlFor={`${id}-offering`}>What products or services do you sell?</label>
             <textarea id={`${id}-offering`} name="offering" rows={3} maxLength={1000}
-              placeholder="Your offering and the public-sector buyers you want to reach." readOnly={sending}
+              readOnly={sending}
               value={values.offering} onChange={(event) => updateField("offering", event.target.value)} />
           </div>
         </div>
       </details>
-
-      <p className={styles.privacy} id={`${id}-privacy`}>
-        The free call won’t reserve a place or start a subscription.
-        <span>We’ll use your details to arrange the call.</span>
-        <Link href="/legal/january-head-start-2027" prefetch={false} target="_blank" rel="noopener noreferrer" aria-label="Promotion terms (opens in a new tab)">Promotion terms</Link>
-        {" · "}
-        <Link href="/legal/privacy" prefetch={false} target="_blank" rel="noopener noreferrer" aria-label="Privacy policy (opens in a new tab)">Privacy policy</Link>
-      </p>
 
       <noscript><p>To request a call, email <a href="mailto:hello@civant.eu">hello@civant.eu</a>.</p></noscript>
       {failure && (
@@ -246,9 +238,18 @@ export function FitCallForm() {
         </p>
       )}
       <button className={styles.submitButton} type="submit" disabled={sending || windowStatus !== "open"}>
-        <span>{sending ? "Sending request…" : "Request a 20-minute call"}</span>
+        <span>{sending ? "Sending request…" : "Request my free 20-minute call"}</span>
         <ArrowRight size={19} aria-hidden="true" />
       </button>
+      <div className={styles.privacy} id={`${id}-privacy`}>
+        <p>We’ll email you to arrange a suitable time.</p>
+        <p>There’s no obligation to subscribe. Requesting a call does not reserve a place.</p>
+        <p>
+          <Link href="/legal/privacy" prefetch={false} target="_blank" rel="noopener noreferrer" aria-label="Privacy policy (opens in a new tab)">Privacy policy</Link>
+          {" · "}
+          <Link href="/legal/january-head-start-2027" prefetch={false} target="_blank" rel="noopener noreferrer" aria-label="Promotion terms (opens in a new tab)">Promotion terms</Link>
+        </p>
+      </div>
     </form>
   );
 }
