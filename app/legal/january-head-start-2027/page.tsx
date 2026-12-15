@@ -16,30 +16,62 @@ const sections = [
     id: "eligibility",
     title: "Who can take part",
     content: (
-      <p>
-        Civant Technologies Limited offers one package per organisation starting a new monthly Civant Summit
-        subscription for business use. Existing Summit subscriptions and annual plans are excluded.
-        Your representative must have authority to place the order. The promotion cannot be combined with another offer.
-      </p>
+      <>
+        <p>
+          The January Head Start promotion is limited to <strong>15 businesses</strong> starting a new monthly
+          Civant Summit subscription. Each organisation may purchase one promotional package.
+        </p>
+        <p>
+          Existing Summit subscriptions and annual plans are excluded. This promotion cannot be combined with any
+          other offer.
+        </p>
+        <p>
+          Civant Technologies Limited offers this package for business use only. Your representative must have
+          authority to place the order.
+        </p>
+      </>
     ),
   },
   {
     id: "dates",
-    title: "How to secure a January start",
+    title: "Promotion dates and availability",
     content: (
       <>
         <p>
-          <strong>Request a free 20-minute fit call</strong> between 13 December 2026 and 15 January 2027 inclusive.
-          Requests close at 23:59 Dublin time on 15 January. The call does not reserve a place, create a subscription
-          or authorise a charge.
+          The promotion runs from <strong>15 December 2026 until 23:59 Dublin time on 15 January 2027</strong>,
+          inclusive, subject to availability.
         </p>
         <p>
-          We review requests in order of receipt. On the call we agree the offering, market and available dates.
-          We send a written order only if we can deliver the package. When full, we offer a waiting list without charge.
+          Applications are reviewed in the order received. Once all 15 places have been allocated, interested
+          businesses may join a waiting list free of charge.
         </p>
         <p>
-          <strong>To reserve your place,</strong> accept the order and authorise recurring payment by the deadline
-          shown on it. We hold your dates until that deadline, no later than 17:00 Dublin time on 22 January 2027.
+          Requesting or attending an introductory call does not reserve a place, create a subscription or
+          authorise payment.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "confirmation",
+    title: "Confirming your place",
+    content: (
+      <>
+        <p>
+          Request a free 20-minute call during the promotion. On the call we agree the offering, market and
+          available dates.
+        </p>
+        <p>
+          If a place is available, Civant will issue a written offer confirming the proposed session dates,
+          subscription details and payment arrangements.
+        </p>
+        <p>
+          To secure your place, you must accept the written offer and authorise payment by the deadline stated in
+          your offer, no later than <strong>17:00 Dublin time on 22 January 2027</strong>.
+        </p>
+        <p>
+          We hold your dates until that deadline. Payment authorisation includes
+          the <a href="#billing">recurring monthly Summit charge</a>. The accepted offer becomes your order.
           We confirm by email and send you a copy of the agreed terms.
         </p>
       </>
@@ -54,10 +86,10 @@ const sections = [
           <strong>A full month of Summit</strong> for three named users across Ireland, the UK, Spain, France,
           Italy, Finland, Belgium and Germany. Your plan includes 50 saved alert rules, 25 tracked competitors,
           100 intelligence briefs per day and priority email support. The <Link href="/legal/fair-use">Fair Usage Policy</Link> applies
-          subject to <a href="#documents">section 7</a>.
+          subject to <a href="#documents">the terms on your information and final documents</a>.
         </p>
         <p>
-          <strong>Three 30-minute online sessions with Civant’s founder</strong> show your team how to use Summit
+          <strong>Three 30-minute online working sessions with Civant’s founder</strong> show your team how to use Summit
           in your existing bidding process. We focus on one offering in one priority market. You’ll use Forecast
           and Finder, explore buyer profiles and competitor activity, and agree how your team will share findings
           and assign next steps.
@@ -65,13 +97,14 @@ const sections = [
           Provide your business context by the agreed date. If you have no list, we can build it together.
         </p>
         <p>
-          <strong>Up to ten accounts reviewed, three sourced briefs and one action plan.</strong> We agree three
-          accounts for written briefs. Each brief covers sources, buyer history, fit, timing evidence, gaps and
-          a practical next step, such as checking a past award in Summit. The action plan sets out how your team
-          will use Summit, with an owner and date for each task. We deliver the briefs and plan by the end of the package month.
-          The three briefs are separate from the daily platform allowance.
+          <strong>Up to ten potential customers reviewed, three personalised buyer intelligence reports and one
+          action plan.</strong> We agree on three buyers with you. Each written report covers purchasing history,
+          suppliers, potential opportunities, fit, timing evidence, sources, gaps and a practical next step,
+          such as checking a past award in Summit. The action plan sets out how your team will use Summit,
+          with an owner and date for each task. We deliver the reports and plan by the end of the package month.
+          The three reports are separate from the daily platform allowance.
         </p>
-        <p>The review, sessions, briefs and plan are included once at no extra charge.</p>
+        <p>The review, sessions, reports and plan are included once at no extra charge.</p>
       </>
     ),
   },
@@ -148,7 +181,7 @@ const sections = [
           you may lawfully provide. See our <Link href="/legal/privacy">Privacy Policy</Link> for how we handle personal data.
         </p>
         <p>
-          Your organisation may keep and share the three final briefs and plan internally after cancellation.
+          Your organisation may keep and share the three final reports and plan internally after cancellation.
           That permission excludes account access, raw data, resale and external distribution.
           We need your written permission to use your name or logo in publicity.
         </p>
@@ -166,9 +199,9 @@ const sections = [
           draft, review or submit bids. We do not arrange introductions or act for a public buyer.
         </p>
         <p>
-          We use due skill, care and diligence to review account information, explain our sources and identify gaps.
-          A brief can cover a buyer with no live tender. If evidence is limited, we agree an alternative account
-          with you or explain the limits in the brief.
+          We use due skill, care and diligence to review buyer information, explain our sources and identify gaps.
+          A report can cover a buyer with no live tender. If evidence is limited, we agree an alternative buyer
+          with you or explain the limits in the report.
         </p>
         <p>
           Forecasts estimate timing from available evidence. They cannot confirm a tender, buyer budget,
@@ -216,7 +249,7 @@ export default function JanuaryHeadStartTerms() {
         <p className={styles.eyebrow}>January Head Start 2027</p>
         <h1>Promotion terms</h1>
         <p className={styles.version}>
-          Version dated <time dateTime="2026-12-14">14 December 2026</time>
+          Version dated <time dateTime="2026-12-15">15 December 2026</time>
         </p>
         <p className={styles.summary}>
           <strong>€699 excluding VAT</strong> covers a month of Summit and three sessions with Civant’s founder.
@@ -236,7 +269,7 @@ export default function JanuaryHeadStartTerms() {
             </section>
           ))}
           <div className={styles.back}>
-            <Link href="/january-head-start#fit-call">Return to the fit call form <ArrowRight size={18} aria-hidden="true" /></Link>
+            <Link href="/january-head-start#fit-call">Request a free 20-minute call <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
         </div>
       </div>

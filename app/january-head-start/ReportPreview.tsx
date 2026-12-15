@@ -61,23 +61,34 @@ export function ReportPreview() {
       <div className={styles.container}>
         <div className={styles.previewGrid}>
           <div className={styles.copy}>
-            <p className={styles.eyebrow}>YOUR WORKING SESSIONS</p>
             <h2 id={headingId} className={styles.title}>
-              Three sessions.<br />
-              Your next moves.
+              Three working sessions tailored to your business.
             </h2>
+            <p className={styles.intro}>
+              We’ll work with your team using your own products, services and target market, so you can start applying Civant’s intelligence from your first session.
+            </p>
+            <p className={styles.duration}>Three 30-minute online sessions with Civant’s founder.</p>
+            <p id={hintId} className={styles.turnHint}>
+              <span aria-hidden="true"><ArrowIcon /></span>
+              Select a session to explore what we’ll cover.
+            </p>
             <ol className={styles.sessionList}>
-              {sessions.map((item) => (
+              {sessions.map((item, index) => (
                 <li key={item.number}>
-                  <span aria-hidden="true">{item.number}</span>
-                  <span>{item.label}</span>
+                  <button
+                    type="button"
+                    className={styles.sessionChoice}
+                    aria-pressed={index === activeIndex}
+                    aria-controls={pageId}
+                    onClick={() => setActiveIndex(index)}
+                  >
+                    <span aria-hidden="true">{item.number}</span>
+                    <span>{item.title}</span>
+                    <ArrowIcon />
+                  </button>
                 </li>
               ))}
             </ol>
-            <p id={hintId} className={styles.turnHint}>
-              <span aria-hidden="true"><ArrowIcon /></span>
-              Click the guide to explore each session.
-            </p>
           </div>
 
           <div className={styles.visual} onKeyDown={handleKeyDown}>

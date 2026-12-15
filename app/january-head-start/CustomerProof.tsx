@@ -27,9 +27,9 @@ const customerQuotes = [
 
 export function CustomerProof() {
   return (
-    <section className={styles.proof} aria-label="Customer perspectives on Civant">
+    <section className={styles.proof} aria-label="What our customers say">
       <div className={styles.container}>
-        <p className={styles.eyebrow}>CUSTOMER PERSPECTIVES</p>
+        <p className={styles.eyebrow}>WHAT OUR CUSTOMERS SAY</p>
         <div className={styles.cards}>
           {customerQuotes.map((customer) => (
             <figure key={customer.company} className={styles.card}>
