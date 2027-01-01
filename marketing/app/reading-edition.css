@@ -1,0 +1,36 @@
+/* Reading edition with approved press marks. */
+.site-shell .team-founder-card .team-founder-identity,
+.site-shell .advisor-grid .advisor-card,
+.site-shell .press-release-card,
+.site-shell .press-article-hero-grid {grid-template-columns:minmax(0,1fr)}
+.site-shell .seedcorn-proof-stamp {clip-path:circle(47.2%); object-fit:contain}
+@media (max-width: 560px) {
+  .site-shell .press-article-body .seedcorn-proof {grid-template-columns:minmax(0,1fr)}
+  .site-shell .press-article-body .seedcorn-proof-stamp {width:112px; height:auto}
+}
+.site-shell .advisor-grid .advisor-card > * {grid-column:1; grid-row:auto}
+.site-shell .press-article-hero-copy .headline-xl {max-width:23ch; text-wrap:balance; font-size:clamp(2rem,4.4vw,4.6rem)}
+.site-shell .press-release-card-copy {max-width:78ch}
+.site-shell .press-release-card h3 {text-wrap:balance; overflow-wrap:anywhere}
+.site-shell .archive-note {margin:0 0 2rem; padding:0 0 0 1.25rem; border-inline-start:3px solid #00837e; font-size:.94rem; line-height:1.65}
+.site-shell .archive-note p {margin:.45rem 0 0; font-size:inherit; line-height:inherit}
+.site-shell .team-hero-copy .company-hero-proof a {display:inline-flex; min-height:44px; align-items:center}
+.site-shell #advisers, .site-shell #founder {scroll-margin-top:115px}
+.site-shell .recognition-band {background:#0b1a2a; padding-block:clamp(1.75rem,4vw,3rem)}
+
+.site-shell .home-announcement-inner {grid-template-columns:minmax(0,1fr) auto}
+@media (max-width:720px) {
+  .site-shell .home-announcement-inner {grid-template-columns:minmax(0,1fr); gap:.32rem}
+  .site-shell .home-announcement-cta {grid-column:1; white-space:normal}
+}
+/* An ordinary link is still available at each conversion point. */
+@media (scripting:none) {
+  .site-shell header button, .site-shell .site-mobile-toggle,
+  .site-shell #campaign-content #fit-call form,
+  .site-shell #plans button, .site-shell #plans [aria-label="Billing frequency"],
+  .site-shell #bid-calculator, .site-shell #roi-calculator {display:none}
+  .site-shell #plans ul[id^="details-"] {display:grid}
+  .site-shell main noscript p {color:#eefafb; background:#0b2233; padding:16px; border-radius:8px; line-height:1.55; margin:0 0 1rem}
+  .site-shell main noscript a {color:#52e0da; text-decoration:underline; text-underline-offset:.2em}
+  .site-shell #fit-call noscript p {margin-top:16px}
+}

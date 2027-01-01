@@ -1,0 +1,41 @@
+.office {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  scroll-margin-block-start: calc(var(--content-offset, 100px) + 32px);
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  padding-block-end: clamp(2rem, 5vw, 4rem);
+}
+.office:focus { outline: none; }
+.office h2, .office h3 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  font-weight: 680;
+  text-wrap: balance;
+}
+.office h2 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
+.office h3 { font-size: clamp(1.3rem, 2.1vw, 1.7rem); }
+.office p { margin: 12px 0 0; color: var(--copy); max-width: 48ch; font-size: 1rem; line-height: 1.6; }
+.office a, .address {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--label);
+  font-weight: 650;
+  text-underline-offset: 5px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.office a:hover { text-decoration-thickness: 2px; }
+.office :is(a:focus-visible) { outline: 3px solid var(--label); outline-offset: 3px; }
+.enquiries .address { font-size: 1.125rem; margin-top: 6px; overflow-wrap: anywhere; }
+.founder { border-left: 1px solid var(--rule); padding-left: clamp(2rem, 5vw, 5rem); }
+.founder p { margin-top: 6px; }
+.profiles { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: .91rem; margin-top: 4px; }
+@media (max-width: 760px) {
+  .office { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
+  .founder { border: 0; padding: 0; }
+}

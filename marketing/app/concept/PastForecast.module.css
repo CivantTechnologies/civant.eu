@@ -1,0 +1,42 @@
+.comparison {
+  --line: #b7cfd1;
+  display: grid;
+  grid-template-columns: 31fr 69fr;
+  gap: clamp(24px, 4vw, 66px);
+  padding-top: clamp(28px, 3.2vw, 48px);
+  margin: clamp(36px, 4.5vw, 64px) auto 0;
+  max-width: 1180px;
+  color: #0a192b;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 148px;
+}
+.heading span, .comparison time, .comparison summary { font-weight: 680; color: #006a6d; }
+.heading span { display: block; font-size: .73rem; letter-spacing: .13em; text-transform: uppercase; }
+.comparison .heading h3 { margin: 12px 0 0; max-width: 16ch; font-size: clamp(1.55rem,2.1vw,2.1rem); line-height: 1.15; letter-spacing: -.032em; }
+.comparison ol { list-style: none; display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; }
+.comparison li { position: relative; padding-right: clamp(14px, 2.8vw, 40px); }
+.comparison li:last-child { padding-right: 0; }
+.comparison time { display: block; font-size: .91rem; line-height: 1.25; }
+.comparison time::before { content:""; display: inline-block; vertical-align: 1px; border-radius: 50%; width: .56rem; height: .56rem; margin-right: .55rem; background: #00adab; }
+.comparison li:first-child::after { content: ""; height: 1px; position: absolute; top:.57rem; left: 8.6rem; right: 12px; background: var(--line); }
+.comparison .body p { margin: 11px 0 0; line-height: 1.55; font-size: .96rem; }
+.comparison .body .limit { font-size: .88rem; color: #38525e; margin-top: 18px; }
+.comparison summary { list-style: none; cursor: pointer; display: flex; align-items:center; gap: 7px; width: fit-content; min-height: 44px; font-size: .89rem; }
+.comparison summary::-webkit-details-marker { display:none; }
+.comparison details[open] summary svg { transform: rotate(180deg); }
+.comparison .sources { padding: 4px 20px 16px; border-left: 3px solid #00adab; background: #fff; }
+.comparison .sources p { font-size: .87rem; }
+.sources a { color: #006a6d; font-weight: 620; text-decoration: underline; text-underline-offset: 3px; }
+.sources svg { display: inline; }
+.comparison :is(summary, a):focus-visible { outline: 3px solid #007475; outline-offset: 3px; }
+@media (max-width: 980px) {
+  .comparison { grid-template-columns: 1fr; gap: 22px; }
+  .comparison .heading h3 { max-width: none; }
+}
+@media (max-width: 600px) {
+  .comparison ol { grid-template-columns: 1fr; gap: 18px; }
+  .comparison li { padding: 0 0 0 20px; }
+  .comparison li:first-child::after { top: 20px; bottom: -16px; width: 1px; height: auto; left: 4px; }
+  .comparison time::before { margin-left: -20px; margin-right: 11px; }
+  .comparison .body p { margin-top: 6px; font-size: .92rem; }
+}

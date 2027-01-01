@@ -1,0 +1,62 @@
+.contact { background:var(--bg-1); color:white; padding:clamp(2rem,4vw,4.75rem) 0 clamp(3rem,6vw,6rem) }
+.wrap { width:min(1180px,89%); margin:auto; display:grid; grid-template-columns:0.87fr 1.13fr; gap:clamp(3rem,7vw,6rem); align-items:center }
+.intro h1 { font-size:clamp(3.2rem,4.65vw,4.3rem); color:white; font-weight:700; line-height:1.04; letter-spacing:-.055em; margin:1.25rem 0 }
+.intro h1 span { color:#42ded9; display:block }
+.intro p { font-size:clamp(1rem,1.35vw,1.2rem); color:#d3dee8; line-height:1.6; margin:0; max-width:36ch }
+.intro .label { font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:#42ded9 }
+.link,.hint { display:inline-flex; align-items:center; gap:12px; color:#42ded9; margin-top:1.5rem; min-height:44px; font-size:.95rem; font-weight:600 }
+.link:hover,.paper a:hover { text-decoration:underline; text-underline-offset:4px }
+.paper { min-width:0; background:#fff; color:#091a2c; padding:clamp(24px,2.7vw,40px); border-radius:16px; scroll-margin-top:100px }
+.paper h2 { font-size:clamp(1.35rem,2.1vw,1.85rem); color:#091a2c; line-height:1.15; font-weight:700; letter-spacing:-.04em; margin:0 }
+.paper .context { display:flex; gap:8px; align-items:center; font-size:.88rem; font-weight:600; color:#006d6e; margin:10px 0 0 }
+.context svg { flex:none }
+.paper .guide { margin:1rem 0 0; color:#354c65; font-size:1rem; line-height:1.55; text-wrap:pretty }
+.paper .suggestion { display:flex; align-items:flex-start; gap:.625rem; min-height:44px; margin-top:.85rem; padding-block:.5rem; font-size:.9rem; font-weight:550; line-height:1.5; cursor:pointer }
+.suggestion input { flex:none; margin:1px 0; width:19px; height:19px; accent-color:#006d6e }
+.paper .action { width:100%; min-height:50px; display:flex; align-items:center; justify-content:center; gap:10px; margin-top:1.25rem; padding:13px 15px; background:#00c4c4; color:#08111f; border-radius:8px; line-height:1.4; font-weight:700; font-size:1rem; text-align:center; text-wrap:balance }
+.paper .action svg { flex:none; color:inherit }
+.paper .action:hover, .paper .action:focus-visible { background:#42ded9; color:#08111f }
+.paper .note { margin:1rem 0 0; color:#43576a; font-size:.92rem; line-height:1.55 }
+.paper .address { user-select:all; -webkit-user-select:all; overflow-wrap:anywhere; color:#091a2c; font-weight:650 }
+.paper .privacy { display:inline-flex; align-items:center; min-height:44px; margin-top:.25rem; color:#006466; font-weight:600; font-size:.89rem; text-decoration:underline; text-underline-offset:.2em }
+.paper .privacy:hover { text-decoration-thickness:2px }
+.paper :focus-visible { outline:3px solid #006466; outline-offset:3px }
+.paper:focus-visible, .intro .link:focus-visible { outline:3px solid #42ded9; outline-offset:3px }
+@media(max-width:1020px) {
+  .wrap {grid-template-columns: minmax(0,2fr) minmax(0,3fr); gap:28px; width:92%}
+  .intro h1 {font-size:clamp(2.35rem,4.6vw,3rem)}
+}
+@media(max-width:800px) {
+  .wrap {width:min(90%,590px); grid-template-columns:minmax(0,1fr); gap:20px}
+  .intro h1 {font-size:clamp(2.1rem,6vw,3rem); margin:.6rem 0 .85rem}
+  .intro h1 span {display:inline}
+  .intro p {max-width:54ch}
+  .hint,.link {margin-top:5px; font-size:.9rem}
+}
+@media(max-width:520px) {
+  .contact {padding:26px 0 34px}
+  .wrap {width:calc(100% - 32px); gap:14px}
+  .paper {padding:21px 17px; border-radius:12px}
+  .intro h1 {font-size:clamp(1.85rem,8vw,2.35rem)}
+  .intro p {font-size:.94rem}
+  .paper .action {font-size:.95rem; padding-inline:10px}
+  .paper .guide {font-size:.95rem}
+}
+
+.intro .executive {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  color: #d3dee8;
+  font-size: .9rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  text-decoration-color: #839fb1;
+}
+.intro .executive:hover { color: #42ded9; }
+.intro .executive:focus-visible { outline: 2px solid #42ded9; outline-offset: 3px; }
+@media (min-width: 470px) and (max-width: 800px) {
+  .intro .executive { display: inline-flex; margin-left: 1.25rem; }
+}

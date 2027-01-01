@@ -91,6 +91,24 @@ jobs:
       - name: Lighthouse CI
         run: npm run lighthouse:ci
 
+      - name: Build and verify the static marketing site
+        working-directory: marketing
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          CIVANT_REGISTERED_OFFICE: "Example Place|Dublin|Ireland"
+        run: |
+          set -euo pipefail
+          node --test scripts/*.test.mjs
+          ../node_modules/.bin/eslint app components lib scripts eslint.config.js next.config.mjs --max-warnings=0
+          ../node_modules/.bin/tsc -p tsconfig.json --noEmit --incremental false
+          ../node_modules/.bin/next build
+          python3 -B tools/package-static.py
+          git diff --exit-code -- .
+
+      - name: Check static routes, browser journeys and Lighthouse
+        working-directory: marketing
+        run: python3 -B tools/test-static.py
+
       - name: Upload Lighthouse reports
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0

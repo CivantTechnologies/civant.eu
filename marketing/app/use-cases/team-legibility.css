@@ -1,0 +1,83 @@
+/* The meeting questions and the bid sequence use the same paper surface. */
+.reading-band .use-cases-operating-card div {
+  border-color: var(--rule);
+}
+
+.page-main .section.reading-band .use-cases-operating-card :is(.module-label, div > span) {
+  font-size: .8rem;
+  letter-spacing: .1em;
+}
+
+.reading-band .use-cases-operating-card li {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.reading-band .use-cases-operating-card li::before {
+  background: var(--label);
+  box-shadow: none;
+}
+
+.supplier-invitation {
+  margin-block: clamp(2rem,4vw,3rem) clamp(2.5rem,5vw,4.5rem);
+  border-block: 1px solid var(--rule);
+  padding-block: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+.supplier-invitation p {
+  margin: 0;
+  max-width: 46ch;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 580;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.role-column { display: grid; align-content: start; gap: 1rem; }
+.role-column .use-cases-operating-card { padding: 0; }
+.role-column summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0,1fr) 22px;
+  cursor: pointer;
+  gap: .55rem 1rem;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  list-style: none;
+}
+.role-column summary::-webkit-details-marker { display: none; }
+.role-column summary svg {
+  grid-area: 1 / 2 / span 2;
+  color: var(--label);
+}
+.role-column details[open] summary svg { transform: rotate(180deg); }
+.role-column summary .role-intent { color: var(--ink); font-size: 1.12rem; line-height: 1.32; }
+.role-column summary:hover .role-intent, .role-column .feature-link { color: var(--label); }
+.role-column details.use-cases-operating-card > p,
+.role-column details.use-cases-operating-card > div { margin: 0 clamp(1rem, 2.4vw, 1.5rem) 1rem; }
+.role-column .feature-link { margin-top: .75rem; }
+
+.bid-stages {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,6vw,6rem);
+  margin:2.5rem auto 0; max-width:1100px; text-align:left; color:var(--copy); font-size:1rem;
+  line-height:1.55;
+}
+.bid-stages h3 { font-size:clamp(1.34rem,2.1vw,1.8rem); line-height:1.2; letter-spacing:-.03em; margin:0 0 .6rem; }
+.bid-stages ol { padding:0; margin:1.6rem 0 0; list-style:none; }
+.bid-stages li { position:relative; display:grid; grid-template-columns:1.6rem minmax(0,1fr); gap:.95rem; }
+.bid-stages li + li { margin-top:1.2rem; }
+.bid-stages li:not(:last-child)::after {
+  content:""; position:absolute; border-left:1px solid #6ca4a7; left:10px; top:1.85rem; height:calc(100% - .8rem);
+}
+.bid-stages svg { color:var(--label); margin-top:.15rem; }
+.bid-stages p { margin:0; }
+.bid-stages strong { display:block; font-size:1.04rem; font-weight:650; letter-spacing:-.01em; }
+.bid-stages section { border-top:2px solid #007475; padding-top:1.3rem; }
+.bid-stages section + section { border-top-color:#233c53; }
+@media(max-width:730px) {
+  .bid-stages { grid-template-columns:minmax(0,1fr); margin-top:1.65rem; }
+  .bid-stages li + li { margin-top:1rem; }
+}
