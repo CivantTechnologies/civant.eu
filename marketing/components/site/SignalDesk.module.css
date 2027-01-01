@@ -1,0 +1,229 @@
+.dock, .dock * { box-sizing: border-box; }
+.dock {
+  --signal: #4be5df;
+  font-family: var(--font-montserrat), sans-serif;
+  background: linear-gradient(103deg, #091a2e 25%, #0b2138);
+  color: #f5fafc;
+  text-align: left;
+  border-block: 1px solid #2b485d;
+  border-top-color: #31536a;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+.dock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(#69bac515 1px, transparent 1px),linear-gradient(90deg, #69bac515 1px, transparent 1px);
+  background-size: 23px 23px;
+  mask-image: linear-gradient(90deg, transparent 25%, black 70%, transparent);
+}
+.bounds {
+  position: relative;
+  margin: 0 auto;
+  width: min(1280px, 89%);
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.15fr);
+  grid-template-areas: "copy actions" "local actions";
+  align-content: center;
+  align-items: center;
+  column-gap: clamp(20px, 4.7vw, 80px);
+  padding: 20px 50px 20px 0;
+}
+.copy {grid-area:copy;align-self:end}
+.eyebrow, .local {display:flex;align-items:center;}
+.eyebrow {
+  color: var(--signal);
+  font-size: .725rem;
+  font-weight: 690;
+  letter-spacing: .145em;
+  gap: 8px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.eyebrow svg {display:block;width:20px;height:20px}
+.dock .copy h2 {
+  margin: 6px 0 7px;
+  color: inherit;
+  font-size: clamp(1.5625rem, 2.4vw, 2.25rem);
+  line-height: 1.13;
+  font-weight: 690;
+  letter-spacing: -.05em;
+}
+.copy h2 em {color:var(--signal);font-style:normal;}
+.dock .copy p {
+  font-size: clamp(.875rem, 1.05vw, 1rem);
+  font-weight: 490;
+  line-height: 1.47;
+  letter-spacing: -.006em;
+  margin: 0;
+  color: #d4dfeb;
+  max-width: 29rem;
+  text-wrap: pretty;
+}
+.local {
+  grid-area: local;
+  align-self: start;
+  flex-wrap: wrap;
+  color: #b7cede;
+  font-weight: 530;
+  line-height: 1.35;
+  gap: 0 6px;
+  margin-top: 8px;
+  font-size: .75rem;
+}
+.local span {font-weight:800;}
+.local a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -13px;
+  padding-inline: 3px;
+  color: #d6edef;
+  text-decoration: underline;
+  text-underline-offset: .21em;
+}
+.dock button {
+  padding: 0;
+  margin: 0;
+  border: none;
+  color: inherit;
+  font: inherit;
+  background: none;
+  cursor: pointer;
+}
+.dock :is(button,a):focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+}
+.local a:focus-visible {outline-offset:-7px; padding-inline:10px; margin-inline:-7px;}
+.dock .close {
+  position: absolute;
+  right: -8px;
+  top: 10px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #c4d6e5;
+  border-radius: 99px;
+}
+.close:hover {background:#8099aa25}
+.choices {
+  grid-area: actions;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(9px, 1.02vw, 17px);
+}
+.choices button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 12px;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 142px;
+  font-size: clamp(.875rem, 1.075vw, 1rem);
+  font-weight: 650;
+  letter-spacing: -.019em;
+  line-height: 1.2;
+  background: linear-gradient(138deg, #132f48d4, #0d2138ca);
+  border: 1px solid #698da2;
+  box-shadow: inset 0 1px 0 #accfe509;
+  padding: 5px 3px 14px;
+}
+.choices button::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 0;
+  width: 26px;
+  height: 2px;
+  background: #48d6d5;
+}
+.choices svg {width:100%;height:100px;display:block;margin:0 auto;overflow:visible;}
+.choices span {
+  color: #f6fafc;
+  display: grid;
+  place-items: center;
+  min-height: 22px;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+@media (hover:hover) {
+  .choices button:hover {border-color:#45dfda;background:#163653}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .choices svg {transition:transform .18s ease-out}
+  .choices button:hover svg {transform:translateY(-3px)}
+}
+@media (max-width:1140px) {
+  .bounds {width:93%;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr);column-gap:25px;padding-right:37px;}
+  .dock .close {right:-10px}
+  .choices {gap:8px}
+}
+@media (max-width:920px) {
+  .bounds {width:93%;grid-template-columns:minmax(0,.87fr) minmax(0,1.09fr);gap:0 12px}
+  .choices button {font-size:.8125rem}
+  .choices span {min-height:31px}
+}
+@media (max-width:780px) {
+  .dock[data-placement="intro"] {margin-top:12px;width:calc(100% + 40px);margin-inline:-20px}
+  .bounds {width:100%;padding:16px 18px 14px;display:flex;flex-direction:column;align-items:stretch}
+  .dock .close {right:5px;top:4px}
+  .eyebrow {font-size:.69rem;gap:6px;padding-right:38px}
+  .dock .copy h2 {font-size:1.5625rem;margin-block:5px 6px;}
+  .dock .copy p {font-size:.85rem;max-width:100%;line-height:1.42;}
+  .copy {width:100%;align-self:stretch;}
+  .choices {gap:7px;margin-top:13px;width:100%;}
+  .choices button {font-size:.8125rem;min-height:115px;line-height:1.16;padding:4px 2px 9px;border-radius:9px}
+  .choices button::after {left:11px;width:19px;}
+  .choices span {min-height:32px;text-wrap:balance;}
+  .choices svg {height:69px;}
+  .local {font-size:.75rem;margin:14px 0 0;align-self:center;}
+}
+@media (max-width:375px) {
+  .dock[data-placement="intro"] {width:calc(100% + 32px);margin-inline:-16px}
+  .bounds {padding:13px 12px;}
+  .choices {gap:6px}
+  .choices button {padding-inline:1px;}
+  .dock .copy h2 {font-size:1.4rem;}
+}
+@media (max-width:310px) {
+  .choices {grid-template-columns:1fr}
+  .choices button {flex-direction:row;min-height:58px;padding:4px;justify-content:flex-start}
+  .choices svg {width:35%;height:52px;margin:0;}
+}
+@media (forced-colors:active) {
+  .choices button {border-color:ButtonText}
+  .dock :is(button,a):focus-visible {outline-color:Highlight}
+}
+
+
+/* Keep the forecast and buyer controls in place while the first-visit
+   decision loads. Estimates match the desk copy's one, two or three lines.
+   A stored choice, no script or no marker leaves no space reserved. */
+.reserve {display:none}
+@media (max-width:780px) {
+  :global(#desk-layout[data-fresh]) ~ section .reserve[data-desk-reserve="intro"] {
+    display:block;
+    block-size:calc(12px + var(--desk-height, 18.125rem));
+  }
+}
+@media (max-width:375px) { .reserve {--desk-height:17.75rem} }
+@media (max-width:325px) { .reserve {--desk-height:18.94rem} }
+@media (min-width:620px) { .reserve {--desk-height:17rem} }
+@media (min-width:781px) {
+  :global(#desk-layout[data-fresh]) ~ .reserve[data-desk-reserve="below"] {
+    display:block;
+    block-size:11.5625rem;
+  }
+}
+@media (min-width:781px) and (max-width:920px) {
+  :global(#desk-layout[data-fresh]) ~ .reserve[data-desk-reserve="below"] {block-size:12.125rem}
+}
